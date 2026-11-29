@@ -14,7 +14,7 @@ latitude = 37.495323
 longtitude = 126.956575
 location = str(latitude) + '&' + str(longtitude)
 
-url = 'rtsp://admin:123456789a@faasoong.iptime.org:554'
+url = 'rtsp://<USER>:<PASSWORD>@<CAMERA_HOST>:554'
 
 cap = cv2.VideoCapture(url)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 480)
@@ -59,7 +59,7 @@ if cap.isOpened():
             (0, 255, 0): 사각형을 그릴 색상 값
             2 : thickness
             '''
-            connection = pika.BlockingConnection(pika.URLParameters('amqp://faasoong:tnd@faasoong.iptime.org:5672/'))
+            connection = pika.BlockingConnection(pika.URLParameters('amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'))
             #pika.ConnectionParameters(host='localhost'))
             channel = connection.channel()
 

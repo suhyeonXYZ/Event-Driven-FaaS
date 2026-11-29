@@ -1,6 +1,6 @@
 import cv2
 
-url = 'rtsp://admin:123456789a@faasoong.iptime.org:554'
+url = 'rtsp://<USER>:<PASSWORD>@<CAMERA_HOST>:554'
 
 cap = cv2.VideoCapture(url)
 while True :

@@ -1,3 +1,4 @@
+import os
 import tensorflow as tf
 import pickle
 import sys
@@ -25,14 +26,14 @@ def load_image(image_path):
 def send_sms(msg):
     now= datetime.now()
     # set api key, api secret
-    api_key = "NCSGEF4CCDTGG1FM"
-    api_secret = "3XA0AIA4N3JKBVOI6JA5RZMLC5ZGVWRH"
+    api_key = os.environ.get("COOLSMS_API_KEY", "")
+    api_secret = os.environ.get("COOLSMS_API_SECRET", "")
 
     ## 4 params(to, from, type, text) are mandatory. must be filled
     params = dict()
     params['LMS'] = 'sms' # Message type ( sms, lms, mms, ata )
-    params['to'] = '01088362658' # Recipients Number '01000000000,01000000001'
-    params['from'] = '01088362658' # Sender number
+    params['to'] = os.environ.get('SMS_TO', '') # Recipients Number '01000000000,01000000001'
+    params['from'] = os.environ.get('SMS_FROM', '') # Sender number
     dt_string = f"{now.year}년{now.month}월 {now.day}일 {now.hour:02}시 {now.minute:02}분 {now.second:02}초"
     result="현재위치: 손민성 집의 CCTV \n 촬영시각: {} \n 상세내용: {}".format(dt_string,msg)
     params['text'] = result # Message
@@ -53,8 +54,8 @@ def send_sms(msg):
 
 #번역
 def trans(msg):
-    client_id = "mY5TpelRyR7Rq2AE0muE"
-    client_secret = "Gm46UShi6x"
+    client_id = os.environ.get("NAVER_CLIENT_ID", "")
+    client_secret = os.environ.get("NAVER_CLIENT_SECRET", "")
     request_url = "https://openapi.naver.com/v1/papago/n2mt"
     headers = {"X-Naver-Client-Id": client_id , "X-Naver-Client-Secret": client_secret }
     response = requests.post(request_url, headers=headers, data={"source": "en", "target": "ja", "text": msg})

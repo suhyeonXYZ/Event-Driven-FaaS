@@ -2,7 +2,7 @@
 #$occur_time = $_GET["occur_time"];
 #$latitude = $_GET["latitude"];
 #$longitude = $_GET["longitude"];
-$conn = mysqli_connect("localhost", "root", "tnd", "location");
+$conn = mysqli_connect(getenv('DB_HOST'), getenv('DB_USER'), getenv('DB_PASSWORD'), getenv('DB_NAME'));
 
 $sql = "DELETE FROM fireTBL;";
 

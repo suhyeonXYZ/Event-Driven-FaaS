@@ -13,7 +13,7 @@ import datetime
 
 latitude, longitude = 0, 0
 
-url = 'amqp://faasoong:tnd@116.89.189.12:5672/'
+url = 'amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'
 video = './test.mp4'
 weight = './yolov4-faasoong_final.weights'
 cfg = './cfg/yolov4-faasoong.cfg'
@@ -211,7 +211,7 @@ def drawing(frame_queue, detections_queue, fps_queue):
     cv2.destroyAllWindows()
 
 def get_amqp_message():
-    connection = pika.BlockingConnection(pika.URLParameters('amqp://faasoong:tnd@116.89.189.12:5672/'))
+    connection = pika.BlockingConnection(pika.URLParameters('amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'))
     channel = connection.channel()
 
     #channel.queue_declare(queue='motion')

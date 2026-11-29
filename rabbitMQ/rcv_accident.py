@@ -2,7 +2,7 @@
 import pika, sys, os
 
 def main():
-    connection = pika.BlockingConnection(pika.URLParameters('amqp://faasoong:tnd@faasoong.iptime.org:5672/'))
+    connection = pika.BlockingConnection(pika.URLParameters('amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'))
     channel = connection.channel()
 
     channel.queue_declare(queue='accident')

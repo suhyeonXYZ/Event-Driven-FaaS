@@ -1,7 +1,7 @@
 <?php
-$servername = "localhost:3306";
-$username = "faasoong";
-$password = "tnd";
+$servername = getenv('DB_HOST');
+$username = getenv('DB_USER');
+$password = getenv('DB_PASSWORD');
 
 // Create connection
 $conn = new mysqli($servername, $username, $password);

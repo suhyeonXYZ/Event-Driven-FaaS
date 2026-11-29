@@ -11,8 +11,8 @@ import pika
 import sqlite3
 import requests
 
-#rtsp_url = 'rtsp://admin:123456789a@faasoong.iptime.org:554'
-amqp_url = 'amqp://faasoong:tnd@116.89.189.12:5672/'
+#rtsp_url = 'rtsp://<USER>:<PASSWORD>@<CAMERA_HOST>:554'
+amqp_url = 'amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'
 video = './test.mp4'
 weight = '/home2/faasoong/Workspace/training/weight back/accident_fire_gun_knife_320x320/yolov4-faasoong_final.weights'
 #'./yolov4-faasoong_final.weights'
