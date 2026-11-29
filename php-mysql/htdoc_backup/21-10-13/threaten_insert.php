@@ -3,7 +3,7 @@ $date = $_GET["date"];
 $time = $_GET["time"];
 $latitude = $_GET["latitude"];
 $longitude = $_GET["longitude"];
-$conn = mysqli_connect("localhost", "root", "tnd", "location");
+$conn = mysqli_connect(getenv('DB_HOST'), getenv('DB_USER'), getenv('DB_PASSWORD'), getenv('DB_NAME'));
 
 $sql = "INSERT INTO accidentTBL (occur_time, latitude, longitude) VALUES('".$date." ".$time."', ".$latitude.", ".$longitude.");";
 

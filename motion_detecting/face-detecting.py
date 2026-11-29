@@ -1,8 +1,8 @@
 
 import cv2
 
-url = 'rtsp://admin:123456789a@faasoong.iptime.org:554'
-#url = 'rtsp://admin:123456789a@192.168.1.1:554'
+url = 'rtsp://<USER>:<PASSWORD>@<CAMERA_HOST>:554'
+#url = 'rtsp://<USER>:<PASSWORD>@<CAMERA_HOST>:554'
 
 def mosaic(src, ratio=0.1):
     small = cv2.resize(src, None, fx=ratio, fy=ratio, interpolation=cv2.INTER_NEAREST)

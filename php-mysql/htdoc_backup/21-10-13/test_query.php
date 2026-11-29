@@ -3,7 +3,7 @@
 require_once __DIR__ . '/vendor/autoload.php';
 use PhpAmqpLib\Connection\AMQPStreamConnection;
 
-$connection = new AMQPStreamConnection('116.89.189.12', 5672, 'faasoong', 'tnd');
+$connection = new AMQPStreamConnection(getenv('RABBITMQ_HOST'), 5672, getenv('RABBITMQ_USER'), getenv('RABBITMQ_PASSWORD'));
 $channel = $connection->channel();
 
 $latitude = $_GET["latitude"];

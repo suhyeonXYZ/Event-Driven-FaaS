@@ -9,14 +9,14 @@ import pika
 
 
 occ, lati, longi = '', '', ''
-amqp_url = 'amqp://faasoong:tnd@faasoong.iptime.org:5672/'
+amqp_url = 'amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'
 
 def get_keys():
     twitter_auth_keys = {
-        "consumer_key": "qKRJKRsQvQifUz4QDmpacLlN5",
-        "consumer_secret": "vu1lZ0d2flsi1JnQ9CEuXNqavGicCTxjOa62B0Suplc35pTJJ5",
-        "access_token": "1430908144960507915-RQJ3yY3CXVEkISOLFBA2XuNnFkza8p",
-        "access_token_secret": "afbAEtFLiPDLYHDcwPk8V85Zp49XPW7lfwMGeDFesRh4g"
+        "consumer_key": os.environ.get("TWITTER_CONSUMER_KEY", ""),
+        "consumer_secret": os.environ.get("TWITTER_CONSUMER_SECRET", ""),
+        "access_token": os.environ.get("TWITTER_ACCESS_TOKEN", ""),
+        "access_token_secret": os.environ.get("TWITTER_ACCESS_TOKEN_SECRET", "")
     }
 
     auth_keys = tweepy.OAuthHandler(
@@ -105,7 +105,7 @@ def get_cctv_img():
     occ_rp = occ.replace(" ", "-")
     cctv_img_name = occ_rp + lati + longi + ".png"
 
-    os.system("scp -P 8024 root@faasoong.iptime.org:/root/images/" + cctv_img_name + " .")
+    os.system("scp -P 8024 <USER>@<HOST>:/root/images/" + cctv_img_name + " .")
 
     return cctv_img_name
 

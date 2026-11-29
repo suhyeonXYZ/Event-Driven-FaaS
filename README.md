@@ -59,3 +59,16 @@ KOREN은 전국 10개 지역노드(서울, 판교, 수원, 대전, 광주, 대�
 함수형 서비스(FaaS) 구현에 따른 GPU Resource 사용률 측정.
 GPU를 사용하는 Pod가 특정 이벤트 기반으로 동작함을 확인.
 
+## Configuration
+
+Credentials are not stored in this repository. Set them before running:
+
+| Purpose | Setting |
+| --- | --- |
+| RabbitMQ | replace `amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/` in the scripts and KEDA manifests |
+| Twitter API | `TWITTER_CONSUMER_KEY`, `TWITTER_CONSUMER_SECRET`, `TWITTER_ACCESS_TOKEN`, `TWITTER_ACCESS_TOKEN_SECRET` |
+| Kakao Maps | `KAKAO_REST_API_KEY`, `KAKAO_JAVASCRIPT_KEY` |
+| SMS (CoolSMS) | `COOLSMS_API_KEY`, `COOLSMS_API_SECRET`, `SMS_TO`, `SMS_FROM` |
+| Papago | `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` |
+| MySQL (PHP pages) | `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` |
+| Camera stream, file copy | replace `<USER>`, `<PASSWORD>`, `<HOST>`, `<CAMERA_HOST>` placeholders |

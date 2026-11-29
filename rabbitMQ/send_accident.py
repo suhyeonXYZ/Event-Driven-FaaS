@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 import pika
 
-connection = pika.BlockingConnection(pika.URLParameters('amqp://faasoong:tnd@faasoong.iptime.org:5672/'))
+connection = pika.BlockingConnection(pika.URLParameters('amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'))
     #pika.ConnectionParameters(host='localhost'))
 channel = connection.channel()
 

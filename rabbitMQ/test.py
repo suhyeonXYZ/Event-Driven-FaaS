@@ -1,7 +1,7 @@
 import pika, sys, os, time
 
 def main():
-    connection = pika.BlockingConnection(pika.URLParameters('amqp://faasoong:tnd@116.89.189.12:5672/'))
+    connection = pika.BlockingConnection(pika.URLParameters('amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'))
     channel = connection.channel()
 
     channel.queue_declare(queue='hello')
@@ -18,8 +18,8 @@ def main():
 if __name__ == '__main__':
     try:
         a = time.time()
-        url = 'amqp://faasoong:tnd@faasoong.iptime.org:5672/'
-        connection = pika.BlockingConnection(pika.URLParameters('amqp://faasoong:tnd@116.89.189.12:5672/'))
+        url = 'amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'
+        connection = pika.BlockingConnection(pika.URLParameters('amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/'))
             #pika.ConnectionParameters(host='localhost'))
         channel = connection.channel()
         channel.queue_declare(queue='hello')

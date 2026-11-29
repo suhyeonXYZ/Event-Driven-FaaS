@@ -59,7 +59,7 @@ spec:
   triggers:
   - type: rabbitmq
     metadata:
-      host: amqp://faasoong:tnd@faasoong.iptime.org:5672/
+      host: amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/
       protocol: amqp 
       mode: QueueLength 
       value: "3" 
@@ -67,7 +67,7 @@ spec:
       vhostName: /
   - type: rabbitmq
     metadata:
-      host: amqp://faasoong:tnd@faasoong.iptime.org:5672/
+      host: amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/
       protocol: amqp 
       mode: QueueLength 
       value: "3" 
@@ -75,7 +75,7 @@ spec:
       vhostName: /
   - type: rabbitmq
     metadata:
-      host: amqp://faasoong:tnd@faasoong.iptime.org:5672/
+      host: amqp://<USER>:<PASSWORD>@<RABBITMQ_HOST>:5672/
       protocol: amqp 
       mode: QueueLength 
       value: "3" 

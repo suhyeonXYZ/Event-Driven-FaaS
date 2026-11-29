@@ -1,3 +1,4 @@
+import os
 import requests
  
  
@@ -5,7 +6,7 @@ def getLatLng(address):
     result = ""
  
     url = 'https://dapi.kakao.com/v2/local/search/address.json?query=' + address
-    rest_api_key = 'd6cd1d4e7a3f172d2cd363a679ed89f5'
+    rest_api_key = os.environ.get('KAKAO_REST_API_KEY', '')
     header = {'Authorization': 'KakaoAK ' + rest_api_key}
  
     r = requests.get(url, headers=header)
@@ -21,7 +22,7 @@ def getLatLng(address):
  
  
 def getKakaoMapHtml(address_latlng):
-    javascript_key = "221d1702198debe12b8e8db66ab1e5ca"
+    javascript_key = os.environ.get("KAKAO_JAVASCRIPT_KEY", "")
  
     result = ""
     result = result + "<div id='map' style='width:300px;height:200px;display:inline-block;'></div>" + "\n"

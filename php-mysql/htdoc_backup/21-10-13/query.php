@@ -1,6 +1,6 @@
 <?php
 
-$conn = mysqli_connect("localhost", "root", "tnd", "location");
+$conn = mysqli_connect(getenv('DB_HOST'), getenv('DB_USER'), getenv('DB_PASSWORD'), getenv('DB_NAME'));
 
 $sql_fire = "SELECT * FROM fireTBL";
 $sql_thr = "SELECT * FROM threatenTBL";
